@@ -3,18 +3,15 @@
 from typing import Any, Dict, List, Optional, Union
 
 from mat3ra.code.entity import InMemoryEntitySnakeCase
-from mat3ra.esse.models.job.base import EntityReferenceSchema, JobBaseSchema
-from mat3ra.esse.models.system.job_extended import ExtendedJobSchema
-from mat3ra.esse.models.system.job_extended import EntityReferenceSchema as MaterialsEntityReferenceSchema
+from mat3ra.esse.models.job import EntityReferenceSchema, JobSchema
 from mat3ra.made.material import Material
 from mat3ra.wode.workflows.workflow import Workflow
 from pydantic import Field, PrivateAttr
 
-
 JOB_FINAL_STATUSES = ["finished", "error", "terminated", "timeout"]
 
 
-class Job(JobBaseSchema, ExtendedJobSchema, InMemoryEntitySnakeCase):
+class Job(JobSchema, InMemoryEntitySnakeCase):
     """
     Job — core non-visual model for a computational job.
 
@@ -67,7 +64,7 @@ class Job(JobBaseSchema, ExtendedJobSchema, InMemoryEntitySnakeCase):
         self._material_instances = list(materials)
         self.material = None
         self.materials = (
-            [MaterialsEntityReferenceSchema(_id=material.id) for material in materials]
+            [EntityReferenceSchema(_id=material.id) for material in materials]
             if all(material.id for material in materials)
             else None
         )
