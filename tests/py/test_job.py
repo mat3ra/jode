@@ -238,6 +238,6 @@ def test_render_standata_multimaterial_job():
         for item in unit["input"]
     ]
     assert len(inputs) == 1
-    assert "Si 28.085000 Si.upf" in inputs[0]
+    assert "Si 28.085500 Si.upf" in inputs[0]
     assert "Si     0.375000000    0.375000000    0.375000000" in inputs[0]
     assert "4 4 4 0 0 0" in inputs[0]
