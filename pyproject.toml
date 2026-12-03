@@ -18,7 +18,7 @@ classifiers = [
 ]
 dependencies = [
     "mat3ra-code", "mat3ra-esse", "mat3ra-made",
-    "mat3ra-wode>=2026.10.22.post0",
+    "mat3ra-wode>=2026.10.26.post0",
 ]
 
 [project.optional-dependencies]
