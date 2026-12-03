@@ -5,6 +5,7 @@ from copy import deepcopy
 import pytest
 from mat3ra.jode import Job, JOB_FINAL_STATUSES
 from mat3ra.made.material import Material, defaultMaterialConfig
+from mat3ra.periodic_table.helpers import get_atomic_mass_from_element
 from mat3ra.standata.workflows import WorkflowStandata
 from mat3ra.wode.workflows.workflow import Workflow
 
@@ -238,6 +239,6 @@ def test_render_standata_multimaterial_job():
         for item in unit["input"]
     ]
     assert len(inputs) == 1
-    assert "Si 28.085500 Si.upf" in inputs[0]
+    assert f"Si {get_atomic_mass_from_element('Si'):f} Si.upf" in inputs[0]
     assert "Si     0.375000000    0.375000000    0.375000000" in inputs[0]
     assert "4 4 4 0 0 0" in inputs[0]
